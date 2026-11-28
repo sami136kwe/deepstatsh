@@ -12,13 +12,14 @@ Les idées s'inspirent des livres sans jamais les copier : les histoires sont in
 
 ## Ce que tu peux faire dans l'appli
 
-Quatre onglets en bas de l'écran : **Accueil, Explorer, Bibliothèque, Profil**.
+Cinq onglets en bas de l'écran : **Accueil, Explorer, Bibliothèque, Gym, Profil**.
 
 - **Accueil** : reprendre ta lecture, livres « selon tes préférences », dernières nouveautés, livres à la une, puis une étagère par thème.
 - **Explorer** : chercher un livre par titre ou auteur, parcourir les thèmes (dont **Produit & Business** et **Investissements & Marchés**).
 - **Page d'un livre** : couverture, résumé, barre de progression, liste des idées (les suivantes sont verrouillées), bouton **Commencer / Continuer**.
 - **Lire une idée** : l'histoire en paragraphes, puis « ce qu'il faut retenir » et « à faire aujourd'hui » dans deux cartes colorées. **Idée suivante** débloque la suite.
 - **Bibliothèque** : tes livres **en cours**, **enregistrés** et **terminés**.
+- **Gym** : les trois meilleurs exercices par muscle (triceps, biceps, brachial, avant-bras, épaules, trapèzes, dos en trois zones, abdos, pectoraux), un guide « gros bras », et des jambes pensées pour la performance sportive, avec le GIF de chaque mouvement quand il existe (sinon un schéma départ/fin), **un plan de la semaine à répéter** (4 séances, séries, répétitions, repos, progression) et **un guide de nutrition pour la perte de gras** pour hommes et femmes, avec calculateur. Informations générales, pas un avis médical.
 - **Profil** : réglages (langue, thèmes), et les autres outils : **stash** (idées sauvegardées avec une note), **révision espacée**, **défi du jour**, **progrès et série de jours**, **historique** et **relecture**.
 - **Écouter** une idée à voix haute, avec la phrase lue qui se surligne.
 - Passer du **mode sombre** (par défaut) au mode clair, lire en **français ou en anglais**, utiliser l'appli sur **téléphone** comme sur ordinateur.
@@ -64,7 +65,7 @@ npm install
 npm run setup
 ```
 
-La dernière commande fait tout le travail à ta place : elle vérifie que Docker répond, démarre la base de données, crée ton fichier de réglages `.env.local`, et charge les 14 catégories, les livres et des cartes d'exemple. Quand elle affiche **« Tout est prêt »**, lance l'appli :
+La dernière commande fait tout le travail à ta place : elle vérifie que Docker répond, démarre la base de données, crée ton fichier de réglages `.env.local`, et charge les 18 catégories, les livres et des cartes d'exemple. Quand elle affiche **« Tout est prêt »**, lance l'appli :
 
 ```bash
 npm run dev
@@ -119,15 +120,18 @@ npm run setup
 
 ---
 
-## Le contenu : 100 livres déjà inclus
+## Le contenu : 242 livres déjà inclus
 
-Après `npm run setup` (ou `npm run seed:demo`), tu as **100 livres et 602 idées** écrits à la main, répartis dans les thèmes : investissements, business, relations, développement personnel, productivité, santé, créativité. Exemples : *The Power of Now*, *The Psychology of Money*, *Atomic Habits*, *Crucial Conversations*, *The Lean Startup*, *Never Split the Difference*.
+Après `npm run setup` (ou `npm run seed:demo`), tu as **242 livres et 3 637 idées** écrits, répartis dans **18 thèmes** : Produit & Business, Investissements & Marchés, Relations, développement personnel, productivité, santé, créativité, et quatre thèmes de culture générale : **Astrologie, Astronomie, Médecine herbale, Corps humain**. Exemples : *The Power of Now*, *The Psychology of Money*, *Atomic Habits*, *Crucial Conversations*, *Cosmos*, *The Inner Sky*, *The Green Pharmacy*, *Gray's Anatomy for Students*.
+
+Chaque livre est **couvert en entier**, chapitre par chapitre ou principe par principe, sans nombre d'idées imposé : de 10 à 45 idées par livre selon sa taille.
 
 À savoir :
 
 - **Les livres sont en anglais pour l'instant.** Si ton interface est en français, tu les vois avec un message « pas encore disponible en français ». Les versions françaises sont à venir.
-- *The Power of Now* a des histoires longues (8 idées). Les autres livres ont 6 idées aux histoires plus courtes, qui seront allongées livre par livre.
-- Les idées sont écrites **de mémoire**, inspirées des livres : relis-les avant de t'y fier, surtout pour la santé et l'argent.
+- **Les idées sont écrites de mémoire**, inspirées des livres, avec des personnages et des scènes inventés. Relis-les avant de t'y fier, surtout pour la santé, l'argent et les plantes. L'ordre des chapitres peut différer de celui des livres.
+- **L'astrologie** est présentée comme une tradition symbolique et culturelle. La science n'a pas montré qu'elle prédit l'avenir.
+- **Les plantes** sont présentées comme usages traditionnels, sans dose et sans prétention à soigner. Ce n'est jamais un avis médical.
 - Il reste aussi **12 cartes d'exemple** sans livre (en français et en anglais), utilisées par le mode Relire.
 
 ### Fabriquer du contenu avec l'IA (optionnel)
@@ -169,7 +173,7 @@ Puis ajoute `KOKORO_URL=http://127.0.0.1:8788` dans `.env.local` et relance `npm
 | `npm run setup` | Mise en route complète : base de données, réglages, données de départ |
 | `npm run dev` | Lance l'appli pour travailler dessus (http://localhost:3000) |
 | `npm run build` puis `npm run start` | Version « de production » |
-| `npm run seed:demo` | Recharge les 100 livres, leurs idées et les 12 cartes d'exemple |
+| `npm run seed:demo` | Recharge les 242 livres, leurs idées et les 12 cartes d'exemple |
 | `npm run seed` | Fabrique du contenu avec l'IA (clé Anthropic nécessaire) |
 | `npm run ingest` | Lance une fois la mise à jour quotidienne du contenu |
 | `npm test` | Tests de la logique (rapides) |
@@ -235,18 +239,17 @@ npm run test:e2e
 - `npm run test:db` demande que Supabase tourne (`npx supabase start`) et que les cartes d'exemple soient chargées (`npm run seed:demo`). Il vérifie la sécurité (un utilisateur ne voit pas les données d'un autre), le déblocage des idées dans l'ordre, les fonctions de la base et la chaîne de fabrication complète avec un faux modèle.
 - `npm run test:e2e` joue de vrais parcours dans un navigateur (inscription, ouverture d'un livre, lecture des idées dans l'ordre, bibliothèque, recherche, historique, audio), en version mobile et ordinateur. Il faut avoir lancé `npm run build` avant, et installé le navigateur de test une fois : `npx playwright install chromium`.
 
-Au dernier passage : **78 tests de logique, 31 tests de base de données, 10 tests de navigateur**, tous verts. Les tests de logique vérifient aussi que chacune des 602 idées respecte les règles de qualité et de style.
+Au dernier passage : **79 tests de logique, 31 tests de base de données, 12 tests de navigateur**, tous verts. Les tests de logique vérifient aussi que chacune des 3 637 idées respecte les règles de qualité et de style.
 
 ---
 
 ## Où en est le projet
 
-**Fait et testé :** comptes, onboarding, bibliothèque de livres (accueil, explorer, thèmes, bibliothèque, page livre), lecteur d'idée avec déblocage dans l'ordre et progression, **100 livres et 602 idées** en anglais, stash et notes, révision espacée, défi du jour, série, historique, mode Relire, lecture audio, export et suppression du compte, page admin, chaîne de fabrication (avec un faux modèle).
+**Fait et testé :** comptes, onboarding, bibliothèque de livres (accueil, explorer, thèmes, bibliothèque, page livre), lecteur d'idée avec déblocage dans l'ordre et progression, **242 livres et 3 637 idées** en anglais, stash et notes, révision espacée, défi du jour, série, historique, mode Relire, lecture audio, export et suppression du compte, page admin, chaîne de fabrication (avec un faux modèle).
 
 **Pas encore fait :**
 
 - les **versions françaises** des livres (aujourd'hui, un lecteur français voit l'anglais, et son stash, son historique et ses relectures ne montrent pas encore ces idées) ;
-- des **histoires plus longues** pour les 99 livres autres que *The Power of Now* ;
 - de **vraies couvertures** de livres (elles sont générées pour l'instant) ;
 - un **onglet actualités** pour Investissements & Marchés (reporté) ;
 - la **génération automatique de livres** par l'IA, adaptée aux idées numérotées ;
@@ -272,3 +275,7 @@ Le projet est prévu pour tourner gratuitement sur **Vercel** (l'appli) et **Sup
 - Le style (tutoiement, exemples concrets, phrases de longueurs variées, pas de formules de dépliant) est écrit dans `lib/ai/prompts.ts` et **vérifié automatiquement** par `lib/ingestion/style.ts`, y compris pour les livres écrits à la main.
 - Santé, psychologie, argent : de l'**information générale** seulement, jamais un conseil médical ou financier personnalisé.
 - Si Stash devient public, la question du droit d'auteur et de l'usage des titres de livres récents devra être revue.
+
+## Les GIFs d'exercices
+
+Les GIFs viennent du dépôt public [ExerciseGymGifsDB](https://github.com/JahelCuadrado/ExerciseGymGifsDB) et sont servis par le CDN jsDelivr, épinglés à un commit précis : rien n'est copié dans ce projet. **Attention aux droits** : ce dépôt dit lui-même que ses images ont été récupérées sur Internet, que son auteur n'en détient pas les droits et que les GIFs appartiennent à leurs auteurs. C'est donc adapté à un usage personnel. Si Stash devient public, il faudra des images dont tu as les droits. Pour les désactiver : `NEXT_PUBLIC_GYM_GIFS=off` (les schémas sont alors affichés à la place).

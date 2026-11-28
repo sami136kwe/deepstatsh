@@ -28,7 +28,7 @@ export function book(input: BookInput): BookSeed {
     summary: { en: input.summary },
     ideas: input.ideas.map(([title, story, body, action_step], i) => ({
       position: i + 1,
-      difficulty: (i < 2 ? 1 : i < 4 ? 2 : 3) as 1 | 2 | 3,
+      difficulty: (i < input.ideas.length / 3 ? 1 : i < (2 * input.ideas.length) / 3 ? 2 : 3) as 1 | 2 | 3,
       en: { title, story, body, action_step },
     })),
   };

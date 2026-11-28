@@ -43,7 +43,7 @@ export const DEMO_BOOKS: BookSeed[] = [
     is_featured: true,
     topics: ["mentalite-developpement", "psychologie"],
     summary: {
-      en: "A guide to stepping out of the constant commentary in your head and into the only moment where life actually happens: this one. Eight short stories walk through how thoughts, time, old emotion and the body shape everyday stress, and what shifts when you stop feeding them.",
+      en: "A guide to stepping out of the constant commentary in your head and into the only moment where life actually happens: this one. Eighteen short stories walk through how thoughts, time, old emotion and the body shape everyday stress, and what shifts when you stop feeding them.",
     },
     ideas: [
       {
@@ -124,6 +124,106 @@ export const DEMO_BOOKS: BookSeed[] = [
           story: `Daniel sits on a bench in the park with his coffee going cold, trying to do nothing. It is harder than it sounds. A thought about email appears, then one about the weekend, then one about whether he is doing this correctly. Each fades in turn. Before the next one arrives, there is a tiny stretch where nothing is said inside his head, only the sound of a bird and the weight of the cup in his hands. It lasts a second. He tries to hold on to it, and loses it at once, so he stops trying and simply sits there. A few moments later, it returns by itself, softer than before. He does not catch it this time. He lets it come and go, and he feels strangely rested.`,
           body: `Between two thoughts there is a small gap of plain awareness. You cannot force it, but you can notice it, and noticing it tends to make it easier to find again.`,
           action_step: `Sit for two minutes with no goal except to watch for the quiet moment between two thoughts.`,
+        },
+      },
+      {
+        position: 9,
+        difficulty: 2,
+        en: {
+          title: `The pain you carry from before`,
+          story: `On Friday evening, Chen opens the door to his flat and feels a wave of heaviness. Nothing has happened. The kitchen is quiet and the lights are warm. Still, his chest tightens, and a familiar mood settles in, the same one he felt as a boy when his parents argued downstairs. He realizes that the old hurt has been living in him for years. It wakes up when he is tired, and it feeds on his thoughts about the past. This time, he does not follow the story. He sits on the sofa, feels the heaviness in his body and simply stays with it. After a few minutes, it softens and moves on.`,
+          body: `Old emotional pain can stay in the body and wake up at random moments. When you feel it and do not feed it with stories, it loses strength.`,
+          action_step: `Next time a heavy mood comes without a reason, stay with the feeling in your body for two minutes.`,
+        },
+      },
+      {
+        position: 10,
+        difficulty: 2,
+        en: {
+          title: `Clock time and the time that hurts`,
+          story: `Leila checks her watch while she waits for a meeting. Clock time is useful, and she needs it to arrive on time. Then she notices a second kind of time in her head. She is replaying a mistake from last month and fearing the next one. That kind of time does not help her at all. It only adds weight to a simple day. She decides to use the clock for appointments and to drop the rest. When the meeting begins, she is present, listening to every word, with nothing else on her mind.`,
+          body: `You need clock time to plan your day. The time you spend living in old regrets and future fears only adds stress.`,
+          action_step: `Use your calendar for plans today and notice each time your mind wanders into regret or worry.`,
+        },
+      },
+      {
+        position: 11,
+        difficulty: 2,
+        en: {
+          title: `Waiting is a state of mind`,
+          story: `The queue at the post office is long, and Omar feels his irritation grow. Somewhere else, he thinks, he would be doing something more useful. Then it dawns on him that he is not waiting for the clerk. What he wants is a better moment than this one. That habit follows him everywhere, in traffic, in lifts and on Monday mornings. So he tries something else. The floor tiles, the light from the window and the people around him all get his attention. The line moves at the same speed, but he no longer feels trapped inside it.`,
+          body: `Impatience comes from wanting to be somewhere else. When you give your attention to the place you are in, waiting becomes lighter.`,
+          action_step: `The next time you wait in a line, look closely at your surroundings instead of at your watch.`,
+        },
+      },
+      {
+        position: 12,
+        difficulty: 2,
+        en: {
+          title: `The body as a doorway`,
+          story: `Mina cannot sleep, and her thoughts run in circles. She stops following them and moves her attention into her hands. She feels a faint buzzing, a warmth and a slight pulse. Then she lets that feeling spread to her arms and her chest. It is as if her body is alive from the inside, humming quietly. The thoughts grow thin and distant. She does not fall asleep at once, but she feels calm, and she stays with that feeling until morning light touches the curtain.`,
+          body: `Feeling the inside of your body anchors your attention in the present. It is a simple way to quiet a busy mind.`,
+          action_step: `Close your eyes for one minute and feel the life inside your hands and feet.`,
+        },
+      },
+      {
+        position: 13,
+        difficulty: 2,
+        en: {
+          title: `Love and the old pain in couples`,
+          story: `Ana and Tom argue about a forgotten errand, and the argument grows far bigger than the errand. Each sees the other as the problem. Later, she realizes that her anger came from an old fear of being ignored. He admits that his silence came from an old fear of being blamed. Neither fear belonged to the other. They agree to name it aloud next time. When the pain-body wakes in either of them, they say so, and the evening stays gentle.`,
+          body: `Many fights in close relationships come from old pain, not from the present moment. When both of you can name it, the argument loses its fuel.`,
+          action_step: `When you feel an argument rising, say out loud, I think my old pain is speaking, and pause.`,
+        },
+      },
+      {
+        position: 14,
+        difficulty: 3,
+        en: {
+          title: `Between happiness and unhappiness`,
+          story: `Eli is thrilled by a promotion, and he feels certain that happiness has arrived. Two weeks later, the thrill has faded, and new worries have taken its place. He sees the pattern: joy and sadness swing like a pendulum, and each one needs the other. Underneath both, he discovers a steady calm that does not depend on events. It is quiet and always available. He stops chasing highs and fearing lows. He starts to rest in that deeper stillness, whatever the day brings.`,
+          body: `Happiness that depends on events comes and goes. A calm presence underneath it stays when events change.`,
+          action_step: `Next time you feel a strong high or low, notice the quiet space beneath it for ten seconds.`,
+        },
+      },
+      {
+        position: 15,
+        difficulty: 3,
+        en: {
+          title: `Surrender is not giving up`,
+          story: `A diagnosis hits Marta hard, and she fights the news with anger and fear. Then she tries something different. She accepts that this is what the present holds, and she asks what she can do within it. She books a second opinion and asks her family for help. The illness is not gone, but her energy is no longer wasted on arguing with it. She finds a surprising calm and a clearer mind. Surrender gave her strength for action, not an excuse to stop.`,
+          body: `Surrender means accepting the present moment so that you can act without fighting reality. It frees energy for what you can do.`,
+          action_step: `Name one situation you are resisting and write the next small action you can take within it.`,
+        },
+      },
+      {
+        position: 16,
+        difficulty: 3,
+        en: {
+          title: `Work as presence`,
+          story: `Raj dreads his Monday tasks, and they feel heavy. A colleague tells him a simple rule. Do each task as if you chose it. If you cannot, change it or leave it. Raj picks one report and gives it full attention for an hour. The work becomes almost enjoyable. Later, he sees which tasks truly drain him and talks to his manager. He had been carrying resentment about things he could simply change or accept.`,
+          body: `You can do a task fully, change it or leave it. Resisting it while doing it drains your energy.`,
+          action_step: `Choose one task today and do it with full attention, as if you had chosen it yourself.`,
+        },
+      },
+      {
+        position: 17,
+        difficulty: 3,
+        en: {
+          title: `Silence and space`,
+          story: `On a bus full of noise, Hana decides to listen beneath the sounds. First she hears the engine, voices and music. Then she notices the silence in between, the space that holds all the noise. It is always there. She had never listened to it before. For the rest of the ride, she rests her attention in that space. She steps off the bus feeling clear and lighter, as if she had slept.`,
+          body: `Silence and space are always present beneath noise and activity. Resting attention there gives deep rest.`,
+          action_step: `Listen for the silence between sounds for one minute today, wherever you are.`,
+        },
+      },
+      {
+        position: 18,
+        difficulty: 3,
+        en: {
+          title: `The one who is aware`,
+          story: `Late at night, Nico reviews the day and feels a stream of thoughts, moods and sensations. He asks himself a plain question: who is aware of all this? The thoughts pass, the moods change and the body ages. Yet the awareness that sees them stays the same, as it did when he was a child. He does not find an answer in words. He sits for a while in that quiet knowing. It feels like coming home.`,
+          body: `Everything you experience changes, but the awareness that notices it stays. You can rest in that awareness at any time.`,
+          action_step: `Before sleep, ask yourself who is aware of this moment, and rest in the quiet for one minute.`,
         },
       },
     ],

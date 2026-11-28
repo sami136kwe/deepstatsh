@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/lib/i18n/client";
-import { CompassIcon, HomeIcon, LibraryIcon, UserIcon } from "./Icons";
+import { CompassIcon, DumbbellIcon, HomeIcon, LibraryIcon, UserIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 type Props = { signedIn: boolean; isAdmin: boolean; hasSession?: boolean };
@@ -14,6 +14,7 @@ function useLinks() {
     { href: "/home", label: t.lib.home, Icon: HomeIcon },
     { href: "/explore", label: t.lib.explore, Icon: CompassIcon },
     { href: "/library", label: t.lib.library, Icon: LibraryIcon },
+    { href: "/gym", label: t.lib.gym, Icon: DumbbellIcon },
     { href: "/profile", label: t.lib.profile, Icon: UserIcon },
   ];
 }

@@ -28,3 +28,6 @@ export const BookmarkIcon = ({ className, filled }: IconProps & { filled?: boole
 export const ChevronLeftIcon = ({ className }: IconProps) => (
   <svg {...base} className={className}><path d="m15 5-7 7 7 7" /></svg>
 );
+export const DumbbellIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" /></svg>
+);

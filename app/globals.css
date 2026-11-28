@@ -95,3 +95,107 @@ body {
 @utility chip {
   @apply inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-muted;
 }
+
+/*
+ * Reading layout. These are written as plain CSS on purpose: the look of the reader must not
+ * depend on Tailwind noticing a long list of one-off classes (a stale dev cache once dropped them).
+ */
+@utility reader-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 42rem;
+}
+@utility reader-title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+@utility reader-story {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  font-size: 1.4rem;
+  line-height: 2.3rem;
+  letter-spacing: 0.01em;
+}
+@utility reader-body {
+  font-size: 1.3rem;
+  line-height: 2.1rem;
+  font-weight: 500;
+}
+@utility reader-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+}
+@utility reader-card-remember {
+  background: var(--surface);
+}
+@utility reader-card-action {
+  background: var(--accent-soft);
+}
+@utility reader-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+@utility book-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Exercise drawings (plain CSS, like the reader). */
+@utility exercise-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+@utility exercise-panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+@utility exercise-svg {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: 11rem;
+}
+@utility exercise-arrow {
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+@utility exercise-gif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  color: #555;
+  font-size: 0.7rem;
+}

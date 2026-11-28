@@ -1,5 +1,5 @@
 /**
- * Category tree for Stash: 12 main categories and their subcategories,
+ * Category tree for Stash: 18 main categories and their subcategories,
  * plus the discovery queries the ingestion pipeline sends to Google Books
  * and Open Library for each main category.
  *
@@ -360,5 +360,65 @@ export const CATEGORY_SEED: CategorySeed[] = [
       "first principles thinking",
       "thinking fast and slow",
     ],
+  },
+  {
+    slug: "astrologie",
+    name_fr: "Astrologie",
+    name_en: "Astrology",
+    icon: "🔮",
+    description: "Signes, planètes, maisons et traditions : l'astrologie comme langage symbolique.",
+    description_en: "Signs, planets, houses and traditions: astrology as a symbolic language.",
+    subcategories: [
+      { slug: "signes-planetes", name_fr: "Signes et planètes", name_en: "Signs and planets" },
+      { slug: "theme-natal-maisons", name_fr: "Thème natal et maisons", name_en: "Birth chart and houses" },
+      { slug: "astrologie-traditionnelle", name_fr: "Astrologie traditionnelle", name_en: "Traditional astrology" },
+      { slug: "astrologie-vedique-chinoise", name_fr: "Astrologie védique et chinoise", name_en: "Vedic and Chinese astrology" },
+    ],
+    queries: ["astrology book", "birth chart interpretation book", "vedic astrology book", "hellenistic astrology book"],
+  },
+  {
+    slug: "astronomie",
+    name_fr: "Astronomie",
+    name_en: "Astronomy",
+    icon: "🔭",
+    description: "Étoiles, planètes, galaxies et l'histoire de l'univers.",
+    description_en: "Stars, planets, galaxies and the story of the universe.",
+    subcategories: [
+      { slug: "systeme-solaire", name_fr: "Système solaire", name_en: "Solar system" },
+      { slug: "etoiles-galaxies", name_fr: "Étoiles et galaxies", name_en: "Stars and galaxies" },
+      { slug: "cosmologie", name_fr: "Cosmologie", name_en: "Cosmology" },
+      { slug: "observer-le-ciel", name_fr: "Observer le ciel", name_en: "Observing the sky" },
+    ],
+    queries: ["astronomy book", "cosmology popular science book", "stargazing guide book", "astrophysics for beginners"],
+  },
+  {
+    slug: "medecine-herbale",
+    name_fr: "Médecine herbale",
+    name_en: "Herbal medicine",
+    icon: "🌿",
+    description: "Plantes médicinales, médecines traditionnelles et soins naturels, avec prudence.",
+    description_en: "Medicinal plants, traditional medicine and natural care, with caution.",
+    subcategories: [
+      { slug: "plantes-medicinales", name_fr: "Plantes médicinales", name_en: "Medicinal plants" },
+      { slug: "medecine-chinoise", name_fr: "Médecine chinoise", name_en: "Chinese medicine" },
+      { slug: "ayurveda", name_fr: "Ayurvéda", name_en: "Ayurveda" },
+      { slug: "auto-soins-preparations", name_fr: "Auto-soins et préparations", name_en: "Self-care and preparations" },
+    ],
+    queries: ["herbal medicine book", "traditional chinese medicine book", "ayurveda book", "medicinal plants guide"],
+  },
+  {
+    slug: "corps-humain",
+    name_fr: "Corps humain",
+    name_en: "Human body",
+    icon: "🫀",
+    description: "Os, muscles, organes et systèmes : comment le corps fonctionne.",
+    description_en: "Bones, muscles, organs and systems: how the body works.",
+    subcategories: [
+      { slug: "os-articulations", name_fr: "Os et articulations", name_en: "Bones and joints" },
+      { slug: "muscles-mouvement", name_fr: "Muscles et mouvement", name_en: "Muscles and movement" },
+      { slug: "organes-systemes", name_fr: "Organes et systèmes", name_en: "Organs and systems" },
+      { slug: "cerveau-nerfs", name_fr: "Cerveau et nerfs", name_en: "Brain and nerves" },
+    ],
+    queries: ["human anatomy book", "human physiology book", "how the human body works", "anatomy for beginners"],
   },
 ];

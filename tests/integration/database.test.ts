@@ -279,9 +279,9 @@ describe("books and ideas", () => {
   });
 
   it("exposes eight numbered ideas and a book overview in English", async () => {
-    expect(ideas.map((i) => i.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(ideas.map((i) => i.position)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
     const { data } = await alice.db.from("book_overview").select("idea_count, summary").eq("id", bookId).eq("language", "en").single();
-    expect(data?.idea_count).toBe(8);
+    expect(data?.idea_count).toBe(18);
     expect(data?.summary).toBeTruthy();
     const { data: fr } = await alice.db.from("book_overview").select("idea_count").eq("id", bookId).eq("language", "fr").single();
     expect(fr?.idea_count).toBe(0);
@@ -294,7 +294,7 @@ describe("books and ideas", () => {
     expect((await alice.db.rpc("complete_idea", { p_card: ideas[1]!.id })).error).toBeNull();
     const third = await alice.db.rpc("complete_idea", { p_card: ideas[2]!.id });
     expect(third.error).toBeNull();
-    expect(third.data?.[0]).toMatchObject({ r_done: 3, r_total: 8, r_completed: false });
+    expect(third.data?.[0]).toMatchObject({ r_done: 3, r_total: 18, r_completed: false });
     // Doing it twice changes nothing.
     const again = await alice.db.rpc("complete_idea", { p_card: ideas[2]!.id });
     expect(again.data?.[0]?.r_done).toBe(3);
@@ -303,7 +303,7 @@ describe("books and ideas", () => {
   it("marks the book completed after the last idea", async () => {
     let last;
     for (const idea of ideas) last = await alice.db.rpc("complete_idea", { p_card: idea.id });
-    expect(last?.data?.[0]).toMatchObject({ r_done: 8, r_total: 8, r_completed: true });
+    expect(last?.data?.[0]).toMatchObject({ r_done: 18, r_total: 18, r_completed: true });
     const { data } = await alice.db.from("user_books").select("completed_at").eq("book_id", bookId).single();
     expect(data?.completed_at).toBeTruthy();
   });
@@ -350,10 +350,10 @@ describe("rpc functions", () => {
     expect(a.data?.[0]?.id).toBe(b.data?.[0]?.id);
   });
 
-  it("reports progress for the fourteen main categories", async () => {
+  it("reports progress for the eighteen main categories", async () => {
     const { data, error } = await bob.db.rpc("category_progress");
     expect(error).toBeNull();
-    expect(data).toHaveLength(14);
+    expect(data).toHaveLength(18);
     expect(data!.reduce((s, r) => s + Number(r.seen), 0)).toBeGreaterThanOrEqual(1);
   });
 

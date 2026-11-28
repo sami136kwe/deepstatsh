@@ -50,3 +50,10 @@ next-env.d.ts
 .idea/
 .vscode/
 .DS_Store
+
+# Patches received while working (not part of the project)
+*.patch
+
+# Temporary copies made while checking books
+tests/unit/tmp*-report.test.ts
+tests/unit/zz*-report.test.ts

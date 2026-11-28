@@ -68,7 +68,7 @@ export function IdeaReader({ idea, bookId, bookTitle, total, alreadyDone, stashe
   const cta = nextPosition ? t.lib.ctaNextIdea : t.lib.ctaFinishBook;
 
   return (
-    <article className="mx-auto flex max-w-xl flex-col gap-6" lang={idea.language}>
+    <article className="reader-column" lang={idea.language}>
       <header className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <Link href={`/books/${bookId}`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
@@ -78,13 +78,19 @@ export function IdeaReader({ idea, bookId, bookTitle, total, alreadyDone, stashe
             {idea.position}/{total}
           </span>
         </div>
-        <div className="flex gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={idea.position}>
-          {Array.from({ length: total }, (_, i) => (
-            <span key={i} className={`h-1 flex-1 rounded-full ${i < idea.position ? "bg-accent" : "bg-surface-2"}`} />
-          ))}
-        </div>
+        {total <= 12 ? (
+          <div className="flex gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={idea.position}>
+            {Array.from({ length: total }, (_, i) => (
+              <span key={i} className={`h-1 flex-1 rounded-full ${i < idea.position ? "bg-accent" : "bg-surface-2"}`} />
+            ))}
+          </div>
+        ) : (
+          <div className="h-1 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={idea.position}>
+            <div className="h-full rounded-full bg-accent" style={{ width: `${Math.round((idea.position / total) * 100)}%` }} />
+          </div>
+        )}
         <p className="text-xs font-bold uppercase tracking-wider text-accent">{t.lib.ideaN(idea.position)}</p>
-        <h1 className={`font-serif text-3xl font-bold leading-tight tracking-tight ${on("title") ? mark : ""}`}>{idea.title}</h1>
+        <h1 className={`reader-title ${on("title") ? mark : ""}`}>{idea.title}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <SpeakButton state={audio.state} onToggle={audio.toggle} />
           <VoicePicker language={audio.language} voice={audio.voice} onChange={audio.setVoice} />
@@ -92,7 +98,7 @@ export function IdeaReader({ idea, bookId, bookTitle, total, alreadyDone, stashe
       </header>
 
       {idea.story && (
-        <section aria-label={t.common.story} className="flex flex-col gap-6 font-serif text-xl leading-9 text-ink/95" data-testid="idea-story">
+        <section aria-label={t.common.story} className="reader-story text-ink" data-testid="idea-story">
           {paragraphs(sentences(idea.story)).map((group, g) => (
             <p key={g} data-testid="story-block">
               {group.map(({ text, index }) => (
@@ -105,9 +111,9 @@ export function IdeaReader({ idea, bookId, bookTitle, total, alreadyDone, stashe
         </section>
       )}
 
-      <section className="flex flex-col gap-3 rounded-3xl bg-surface p-6" data-testid="idea-remember">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-accent">{labels.remember}</h2>
-        <p className="text-lg font-medium leading-relaxed">
+      <section className="reader-card reader-card-remember" data-testid="idea-remember">
+        <h2 className="reader-label">{labels.remember}</h2>
+        <p className="reader-body">
           {sentences(idea.body).map((s, i) => (
             <span key={i} className={`rounded ${on("body", i) ? "bg-accent-soft" : ""}`}>
               {s}{" "}
@@ -116,9 +122,9 @@ export function IdeaReader({ idea, bookId, bookTitle, total, alreadyDone, stashe
         </p>
       </section>
 
-      <section className={`flex flex-col gap-3 rounded-3xl bg-accent-soft p-6 ${on("label") || on("action") ? "ring-2 ring-accent" : ""}`}>
-        <h2 className="text-sm font-bold uppercase tracking-wider text-accent">{t.common.actionToday}</h2>
-        <p className="text-lg font-medium leading-relaxed">{idea.action_step}</p>
+      <section className={`reader-card reader-card-action ${on("label") || on("action") ? "ring-2 ring-accent" : ""}`}>
+        <h2 className="reader-label">{t.common.actionToday}</h2>
+        <p className="reader-body">{idea.action_step}</p>
       </section>
 
       <StashButton cardId={idea.id} initiallyStashed={stashed} />

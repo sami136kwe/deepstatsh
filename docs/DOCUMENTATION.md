@@ -35,15 +35,17 @@ Trois principes guident tout le reste :
 | **Un style humain** | Tutoiement, scènes de la vie courante, phrases de longueurs variées, pas de formules de dépliant. Des règles automatiques refusent les textes qui sonnent « générés ». |
 | **Revenir et lire, pas seulement voir** | Bibliothèque (en cours, enregistrés, terminés), progression livre par livre, révision espacée, défi du jour, série de jours, relecture, lecture audio. |
 
-### Les 14 grandes catégories (les « thèmes »)
+### Les 18 grandes catégories (les « thèmes »)
 
-**Produit & Business** et **Investissements & Marchés** (les deux thèmes prioritaires) · Psychologie · Communication · Négociation et persuasion · Lecture des gens et langage corporel · Autodiscipline et habitudes · Productivité et gestion du temps · Corps, santé et performance · Mentalité et développement personnel · Leadership et carrière · Relations et vie sociale · Argent et réussite financière · Pensée critique et créativité.
+**Produit & Business** et **Investissements & Marchés** (les deux thèmes prioritaires) · Psychologie · Communication · Négociation et persuasion · Lecture des gens et langage corporel · Autodiscipline et habitudes · Productivité et gestion du temps · Corps, santé et performance · Mentalité et développement personnel · Leadership et carrière · Relations et vie sociale · Argent et réussite financière · Pensée critique et créativité · **Astrologie · Astronomie · Médecine herbale · Corps humain** (quatre thèmes de culture générale, ajoutés plus tard).
 
 Elles se découpent en sous-catégories (par exemple « Biais cognitifs », « Écoute active », « Sommeil »). Un livre appartient à un ou plusieurs thèmes.
 
 ### Le contenu actuel
 
-100 livres et 602 idées, écrits à la main, **en anglais seulement** pour l'instant : *The Power of Now* (8 idées, histoires longues), puis 99 livres de 6 idées (investissements, business, relations, développement personnel, productivité, santé, créativité). Un lecteur dont l'interface est en français voit ces livres avec un message « pas encore disponible en français ». Les versions françaises sont prévues.
+**242 livres et 3 637 idées**, en **anglais** pour l'instant. Chaque livre est **couvert en entier**, sans plafond d'idées : de 10 à 45 idées selon le livre. *The Power of Now* (18 idées) et huit livres de développement personnel et d'argent ont été écrits les premiers et sont les plus détaillés ; les autres ont été rédigés par séries, chacune vérifiée par les règles de qualité. Un lecteur dont l'interface est en français voit ces livres avec un message « pas encore disponible en français ». Les versions françaises sont prévues.
+
+Les quatre thèmes de culture générale suivent des règles propres : l'**astrologie** est présentée comme une tradition symbolique et culturelle, sans promesse de prédiction ; les livres de **plantes** donnent des usages traditionnels et des précautions, jamais de dose ni de promesse de soin ; l'**astronomie** et le **corps humain** visent l'exactitude des faits et des termes.
 
 ### Le parcours d'une personne qui utilise l'app
 
@@ -62,14 +64,29 @@ flowchart LR
     E --> K["Je l'écoute<br/>à voix haute"]
 ```
 
-### Les quatre onglets
+### Les cinq onglets
 
 | Onglet | Contenu |
 |---|---|
 | **Accueil** | Reprendre la lecture, selon tes préférences, dernières nouveautés, livres à la une, puis une étagère par thème |
 | **Explorer** | Recherche par titre ou auteur, tous les thèmes, une étagère par thème, page d'un thème |
 | **Bibliothèque** | Trois étagères : en cours, enregistrés, terminés |
+| **Gym** | Les meilleurs exercices par muscle, avec un schéma du mouvement (voir ci-dessous) |
 | **Profil** | Réglages, et l'accès aux outils : stash, révision, défi, progrès, historique, relecture |
+
+---
+
+### La section Gym
+
+Une section à part, sans lien avec les livres : `/gym` liste 13 groupes (triceps, biceps, brachial, avant-bras, épaules, trapèzes, dos : largeur, milieu et bas, abdos, pectoraux, jambes d'athlète, et un guide « gros bras »). Chaque groupe donne **trois exercices** les mieux appuyés par la recherche (activation musculaire, croissance, performance), avec pour chacun : pourquoi, comment le faire, conseils, erreurs courantes, et **un schéma départ/fin**. Les jambes sont orientées performance sportive : puissance explosive, travail unijambiste et vitesse, ischio-jambiers, hanches et chevilles.
+
+Les schémas sont dessinés par le code (`lib/gym/pose.ts`, `components/ExerciseFigure.tsx`) : un bonhomme de profil dont chaque segment a un angle, le muscle visé en couleur d'accent. Ce sont des schémas, pas des photos ni des planches d'anatomie. Les textes sont en anglais pour l'instant. Ce sont des informations générales, pas un avis médical.
+
+**GIFs.** Pour 36 des 42 exercices, la page affiche le GIF du dépôt public ExerciseGymGifsDB (servi par jsDelivr, épinglé à un commit) ; le schéma sert de repli (pas de GIF pour le bird dog, le saut sur caisse, les sprints, le nordic curl et les pogo hops, ou si l'image ne charge pas). Le dépôt précise que les images viennent d'Internet et que ses droits appartiennent à leurs auteurs : usage personnel seulement, désactivable avec `NEXT_PUBLIC_GYM_GIFS=off`.
+
+**Plan de la semaine** (`/gym/plan`) : quatre séances (haut A, bas A orienté puissance, haut B, bas B orienté vitesse et protection), échauffement, règles de progression (double progression, proximité de l'échec, décharge toutes les 5 ou 6 semaines), et un rappel pour la perte de gras.
+
+**Nutrition pour la perte de gras** (`/gym/nutrition`) : explique le déficit énergétique, où va la graisse, les différences moyennes entre hommes et femmes, quoi manger et les erreurs courantes, avec un calculateur (équation de Mifflin-St Jeor, déficit réglable de 10 à 25 %, protéines, lipides, glucides, perte hebdomadaire estimée, planchers de sécurité). Réservé aux adultes en bonne santé ; ce n'est pas un avis médical.
 
 ---
 
@@ -628,6 +645,9 @@ Les prompts suivants ont fait évoluer le produit :
 | 13 | **Retour sur la mise en page** : « je n'aime pas la séparation », histoires plus longues et plus contextualisées | Une narration fluide, sans boîtes, puis 50 livres de plus | Paragraphes de deux phrases sans fond, 100 livres au total |
 | 14 | **Cartes colorées pour la leçon et l'action**, sans limite de longueur | Garder l'histoire noire et remettre en couleur « ce qu'il faut retenir » et « à faire aujourd'hui » ; ne plus compacter les histoires | Cartes colorées, limites de longueur relevées, histoires de *The Power of Now* réécrites (120 à 145 mots) |
 | 15 | **Mise à jour du README et de cette documentation** | Refléter le produit actuel | Ce document |
+| 16 | **Typographie plus lisible**, puis 100 livres de plus aux phrases courtes | Une police et des tailles faciles à lire à voix haute | Texte sans empattement, plus grand, plus aéré |
+| 17 | **Couvrir toutes les idées de chaque livre**, sans limite | Plus de plafond à 5 ou 6 idées | Couverture complète des 200 livres, écrite par séries parallèles et vérifiée par les règles de qualité |
+| 18 | **Quatre nouveaux thèmes** : astrologie, astronomie, médecine herbale, corps humain | Une dizaine de livres par thème, avec des noms précis et beaucoup de détail | 42 livres, 4 thèmes, règles de prudence propres à chaque domaine |
 
 ### Ce qui rendait les prompts efficaces
 
@@ -668,7 +688,7 @@ flowchart LR
     P0["Application complète<br/>6 phases du prompt fondateur"]:::done --> P1["Audio Edge puis rapide<br/>segments, Kokoro local"]:::done
     P1 --> P2["Données bilingues,<br/>historique, relecture"]:::done
     P2 --> P3["Format histoire"]:::done
-    P3 --> P4["Bibliothèque de livres<br/>idées numérotées, déblocage,<br/>4 onglets, 100 livres"]:::done
+    P3 --> P4["Bibliothèque de livres<br/>idées numérotées, déblocage,<br/>4 onglets, 242 livres"]:::done
     P4 --> P5["Histoires plus longues<br/>pour les 99 autres livres"]:::todo
     P5 --> P6["Versions françaises<br/>des livres"]:::todo
     P6 --> P7["Génération automatique<br/>de livres par l'IA"]:::todo
@@ -686,8 +706,8 @@ flowchart LR
 | **Bibliothèque de livres** : accueil, explorer, thèmes, bibliothèque, page livre | ✅ fait | Étagères par thème, recherche, couvertures générées |
 | **Lecteur d'idée** (histoire, à retenir, action), déblocage séquentiel, barre de progression | ✅ fait | Le déblocage est imposé par la base |
 | Histoire en paragraphes sans boîtes, leçon et action en cartes colorées | ✅ fait | |
-| **100 livres, 602 idées** (anglais) | ✅ fait | Écrits à la main, relecture humaine conseillée |
-| Histoires longues (120 à 145 mots) | 🟡 partiel | Seulement *The Power of Now* ; les 99 autres livres ont des histoires d'environ 50 mots |
+| **242 livres, 3 637 idées** (anglais), tous couverts en entier | ✅ fait | Écrits de mémoire par séries, relecture humaine conseillée ; l'ordre des chapitres peut différer |
+| Quatre nouveaux thèmes : Astrologie, Astronomie, Médecine herbale, Corps humain | ✅ fait | 42 livres, avec des règles de prudence propres |
 | Versions françaises des livres | ⏳ à faire | Aujourd'hui, un lecteur français voit l'anglais avec un message. Son stash, son historique et ses relectures ne montrent pas encore ces idées |
 | Onboarding : vocabulaire « cartes » | ⏳ à faire | Les écrans parlent encore de « cartes » et d'objectif quotidien |
 | Révision espacée, défi du jour, série, progression, historique, mode Relire | ✅ fait | Accessibles depuis le Profil |
@@ -823,9 +843,9 @@ C'est la meilleure preuve que les tests servent. Chaque ligne est un vrai défau
 
 À lire avant de présenter ou de déployer le projet :
 
-- **Le contenu est écrit à la main, de mémoire.** Les 602 idées s'inspirent des livres sans les citer, mais elles n'ont pas été comparées aux textes originaux : une idée peut simplifier ou déformer un livre. Une relecture humaine est conseillée, surtout pour les livres de santé, d'argent et de psychologie.
+- **Le contenu est écrit de mémoire.** Les 3 637 idées s'inspirent des livres sans les citer, mais elles n'ont pas été comparées aux textes originaux : une idée peut simplifier ou déformer un livre. Une relecture humaine est conseillée, surtout pour les livres de santé, d'argent et de psychologie.
 - **Tout est en anglais.** Un lecteur dont l'interface est en français voit les livres en anglais avec un message ; son stash, son historique et ses relectures n'affichent pas encore ces idées, parce qu'ils filtrent par langue.
-- **Les histoires ne sont pas toutes de la même longueur.** Seul *The Power of Now* a des histoires de 120 à 145 mots ; les autres livres ont environ 50 mots.
+- **Plusieurs livres sont connus de façon approximative** (l'ordre des chapitres, certains termes, certains chiffres). Les rapports de rédaction signalent les livres à relire, surtout en santé, plantes, astrologie et anatomie.
 - **Aucune idée n'a été produite par le vrai modèle.** Le pipeline automatique est testé avec des simulations, il ne produit pas encore de livres numérotés, et la qualité et le coût réels sont inconnus.
 - **Pas de vraies couvertures.** Les couvertures sont générées (titre, auteur, couleurs).
 - **Droits d'auteur.** Résumer des livres récents pour un usage personnel est courant, mais si Stash devient public, la question du droit d'auteur et de la marque des titres devra être revue.
