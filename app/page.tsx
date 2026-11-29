@@ -4,8 +4,8 @@ import { messagesFor } from "@/lib/i18n/server";
 import { getViewer } from "@/lib/session";
 
 export default async function LandingPage() {
-  const { user, profile, locale } = await getViewer();
-  if (user) redirect(profile?.onboarded ? "/home" : "/onboarding");
+  const { user, locale } = await getViewer();
+  if (user) redirect("/home");
   const t = messagesFor(locale);
 
   return (

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { mainCategories } from "@/lib/categories";
 import { messagesFor } from "@/lib/i18n/server";
 import { getViewer, requireOnboardedUser } from "@/lib/session";
-import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { ProfileForm } from "./ProfileForm";
 
@@ -13,7 +11,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProfilePage() {
   const { user, profile, locale } = await requireOnboardedUser("/profile");
   const t = messagesFor(locale);
-  const categories = await mainCategories(await createClient());
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <div>
@@ -35,12 +32,9 @@ export default async function ProfilePage() {
         ))}
       </nav>
       <ProfileForm
-        categories={categories}
         initial={{
           display_name: profile.display_name ?? "",
           language: profile.language === "en" ? "en" : "fr",
-          interests: profile.interests,
-          daily_goal: profile.daily_goal as 3 | 5 | 10,
         }}
       />
     </div>

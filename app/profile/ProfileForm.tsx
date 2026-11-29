@@ -2,17 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { InterestPicker } from "@/components/InterestPicker";
 import { setTheme, useTheme } from "@/components/ThemeToggle";
-import type { MainCategory } from "@/lib/categories";
 import { apiFetch } from "@/lib/client/api";
-import { useLocale, useT } from "@/lib/i18n/client";
+import { useT } from "@/lib/i18n/client";
 
-type Values = { display_name: string; language: "fr" | "en"; interests: string[]; daily_goal: 3 | 5 | 10 };
+type Values = { display_name: string; language: "fr" | "en" };
 
-export function ProfileForm({ categories, initial }: { categories: MainCategory[]; initial: Values }) {
+export function ProfileForm({ initial }: { initial: Values }) {
   const t = useT();
-  const locale = useLocale();
   const router = useRouter();
   const theme = useTheme();
   const [values, setValues] = useState(initial);
@@ -26,10 +23,6 @@ export function ProfileForm({ categories, initial }: { categories: MainCategory[
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (values.interests.length === 0) {
-      setState("error");
-      return;
-    }
     setState("saving");
     try {
       await apiFetch("/api/profile", {
@@ -75,24 +68,6 @@ export function ProfileForm({ categories, initial }: { categories: MainCategory[
             ))}
           </div>
         </fieldset>
-
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold">{t.profile.dailyGoal}</legend>
-          <div className="flex gap-2">
-            {([3, 5, 10] as const).map((g) => (
-              <label key={g} className={`btn-ghost cursor-pointer ${values.daily_goal === g ? "border-accent text-accent" : ""}`}>
-                <input type="radio" name="goal" className="sr-only" checked={values.daily_goal === g} onChange={() => update("daily_goal", g)} />
-                {t.onboarding.goalOption(g)}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="flex flex-col gap-2">
-          <h2 className="text-sm font-semibold">{t.profile.interests}</h2>
-          <InterestPicker categories={categories} selected={values.interests} onChange={(ids) => update("interests", ids)} locale={locale} legend={t.profile.interests} />
-          {values.interests.length === 0 && <p className="text-sm text-danger">{t.onboarding.pickOne}</p>}
-        </div>
 
         <div className="flex items-center gap-3">
           <button type="submit" className="btn-primary" disabled={state === "saving"}>

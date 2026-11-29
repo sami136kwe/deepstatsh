@@ -247,7 +247,7 @@ Au dernier passage : **79 tests de logique, 31 tests de base de données, 12 tes
 
 ## Où en est le projet
 
-**Fait et testé :** comptes, onboarding, bibliothèque de livres (accueil, explorer, thèmes, bibliothèque, page livre), lecteur d'idée avec déblocage dans l'ordre et progression, **264 livres et 5 837 idées** en anglais, stash et notes, révision espacée, défi du jour, série, historique, mode Relire, lecture audio, export et suppression du compte, page admin, chaîne de fabrication (avec un faux modèle).
+**Fait et testé :** comptes (sans questionnaire de départ), bibliothèque de livres (accueil, explorer, thèmes, bibliothèque, page livre), lecteur d'idée avec déblocage dans l'ordre et progression, **264 livres et 5 837 idées** en anglais, stash et notes, révision espacée, défi du jour, série, historique, mode Relire, lecture audio, export et suppression du compte, page admin, chaîne de fabrication (avec un faux modèle).
 
 **Pas encore fait :**
 
@@ -255,7 +255,6 @@ Au dernier passage : **79 tests de logique, 31 tests de base de données, 12 tes
 - de **vraies couvertures** de livres (elles sont générées pour l'instant) ;
 - un **onglet actualités** pour Investissements & Marchés (reporté) ;
 - la **génération automatique de livres** par l'IA, adaptée aux idées numérotées ;
-- le vocabulaire « cartes » encore présent dans l'onboarding.
 
 **Jamais essayé en vrai :** la génération avec le vrai modèle, la connexion Google, la mise en ligne sur Vercel.
 

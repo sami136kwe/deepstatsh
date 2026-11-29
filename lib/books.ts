@@ -54,6 +54,8 @@ export type ListOptions = {
   bookIds?: string[];
   excludeIds?: string[];
   featured?: boolean;
+  /** Only books whose slug starts with this (for example "100-"). */
+  slugPrefix?: string;
   /** Text to find in the title or the author. */
   search?: string;
   order?: "popular" | "recent";
@@ -76,6 +78,7 @@ export async function listBooks(db: Db, preferred: ContentLanguage, options: Lis
   let query = db.from("book_overview").select("*").gt("idea_count", 0);
   if (ids) query = query.in("id", ids);
   if (options.excludeIds?.length) query = query.not("id", "in", `(${options.excludeIds.join(",")})`);
+  if (options.slugPrefix) query = query.like("slug", `${options.slugPrefix.replace(/[%_\\]/g, "")}%`);
   if (options.featured) query = query.eq("is_featured", true);
   if (options.search) {
     const term = options.search.replace(/[%,()*\\]/g, " ").trim();

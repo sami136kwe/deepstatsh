@@ -705,14 +705,13 @@ flowchart LR
 | Chantier | État | Remarque |
 |---|---|---|
 | Base de données, sécurité (RLS), catégories (14) | ✅ fait | 6 migrations, testé |
-| Comptes (e-mail), onboarding, profil, export, suppression | ✅ fait | Connexion Google configurée mais **non testée** |
+| Comptes (e-mail), profil, export, suppression | ✅ fait | Connexion Google configurée mais **non testée** |
 | **Bibliothèque de livres** : accueil, explorer, thèmes, bibliothèque, page livre | ✅ fait | Étagères par thème, recherche, couvertures générées |
 | **Lecteur d'idée** (histoire, à retenir, action), déblocage séquentiel, barre de progression | ✅ fait | Le déblocage est imposé par la base |
 | Histoire en paragraphes sans boîtes, leçon et action en cartes colorées | ✅ fait | |
 | **242 livres, 3 637 idées** (anglais), tous couverts en entier | ✅ fait | Écrits de mémoire par séries, relecture humaine conseillée ; l'ordre des chapitres peut différer |
 | Quatre nouveaux thèmes : Astrologie, Astronomie, Médecine herbale, Corps humain | ✅ fait | 42 livres, avec des règles de prudence propres |
 | Versions françaises des livres | ⏳ à faire | Aujourd'hui, un lecteur français voit l'anglais avec un message. Son stash, son historique et ses relectures ne montrent pas encore ces idées |
-| Onboarding : vocabulaire « cartes » | ⏳ à faire | Les écrans parlent encore de « cartes » et d'objectif quotidien |
 | Révision espacée, défi du jour, série, progression, historique, mode Relire | ✅ fait | Accessibles depuis le Profil |
 | Lecture audio (Edge + Kokoro) | ✅ fait | Sur le lecteur d'idée aussi ; latence Edge réelle non mesurée |
 | Pipeline d'ingestion et seed | ✅ fait, testé avec un faux modèle | **Jamais lancé avec le vrai modèle** ; il ne produit pas encore de livres numérotés |

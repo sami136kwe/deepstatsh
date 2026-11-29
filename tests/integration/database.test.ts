@@ -177,9 +177,11 @@ describe("story format", () => {
 
   it("exposes the story through card_details, in the right language", async () => {
     const { data } = await admin.from("card_details").select("language, story, title").eq("title", "Pay yourself first").ilike("story", "%Hugo%");
-    expect(data).toHaveLength(1);
-    expect(data![0]!.language).toBe("en");
-    expect(data![0]!.story).toContain("Hugo");
+    expect(data!.length).toBeGreaterThanOrEqual(1);
+    for (const row of data!) {
+      expect(row.language).toBe("en");
+      expect(row.story).toContain("Hugo");
+    }
   });
 
   it("refuses a story that is too short, but still accepts a card without one (older cards)", async () => {

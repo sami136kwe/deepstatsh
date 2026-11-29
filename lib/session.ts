@@ -35,6 +35,6 @@ export const getViewer = cache(async () => {
 export async function requireOnboardedUser(next: string) {
   const viewer = await getViewer();
   if (!viewer.user) redirect(`/login?next=${encodeURIComponent(next)}`);
-  if (!viewer.profile?.onboarded) redirect("/onboarding");
+  if (!viewer.profile) throw new Error("profile missing");
   return { ...viewer, user: viewer.user, profile: viewer.profile };
 }

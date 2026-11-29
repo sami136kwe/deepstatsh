@@ -23,8 +23,8 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { user, locale, isAdmin, profile } = await getViewer();
-  const signedIn = !!user && !!profile?.onboarded;
+  const { user, locale, isAdmin } = await getViewer();
+  const signedIn = !!user;
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
