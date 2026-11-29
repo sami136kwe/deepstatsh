@@ -120,9 +120,11 @@ npm run setup
 
 ---
 
-## Le contenu : 242 livres déjà inclus
+## Le contenu : 264 livres déjà inclus
 
-Après `npm run setup` (ou `npm run seed:demo`), tu as **242 livres et 3 637 idées** écrits, répartis dans **18 thèmes** : Produit & Business, Investissements & Marchés, Relations, développement personnel, productivité, santé, créativité, et quatre thèmes de culture générale : **Astrologie, Astronomie, Médecine herbale, Corps humain**. Exemples : *The Power of Now*, *The Psychology of Money*, *Atomic Habits*, *Crucial Conversations*, *Cosmos*, *The Inner Sky*, *The Green Pharmacy*, *Gray's Anatomy for Students*.
+Après `npm run setup` (ou `npm run seed:demo`), tu as **264 livres et 5 837 idées** écrits, répartis dans **18 thèmes** : Produit & Business, Investissements & Marchés, Relations, développement personnel, productivité, santé, créativité, et quatre thèmes de culture générale : **Astrologie, Astronomie, Médecine herbale, Corps humain**. Exemples : *The Power of Now*, *The Psychology of Money*, *Atomic Habits*, *Crucial Conversations*, *Cosmos*, *The Inner Sky*, *The Green Pharmacy*, *Gray's Anatomy for Students*.
+
+Deux livres sont des collections originales de **100 astuces chacun** : *100 Best Tips to Become a Great Salesperson* et *100 Best Tips to Become an Excellent Communicator* (voix, diction, souffle, rythme, présence), avec des exercices précis à faire chaque jour.
 
 Chaque livre est **couvert en entier**, chapitre par chapitre ou principe par principe, sans nombre d'idées imposé : de 10 à 45 idées par livre selon sa taille.
 
@@ -173,7 +175,7 @@ Puis ajoute `KOKORO_URL=http://127.0.0.1:8788` dans `.env.local` et relance `npm
 | `npm run setup` | Mise en route complète : base de données, réglages, données de départ |
 | `npm run dev` | Lance l'appli pour travailler dessus (http://localhost:3000) |
 | `npm run build` puis `npm run start` | Version « de production » |
-| `npm run seed:demo` | Recharge les 242 livres, leurs idées et les 12 cartes d'exemple |
+| `npm run seed:demo` | Recharge les 264 livres, leurs idées et les 12 cartes d'exemple |
 | `npm run seed` | Fabrique du contenu avec l'IA (clé Anthropic nécessaire) |
 | `npm run ingest` | Lance une fois la mise à jour quotidienne du contenu |
 | `npm test` | Tests de la logique (rapides) |
@@ -239,13 +241,13 @@ npm run test:e2e
 - `npm run test:db` demande que Supabase tourne (`npx supabase start`) et que les cartes d'exemple soient chargées (`npm run seed:demo`). Il vérifie la sécurité (un utilisateur ne voit pas les données d'un autre), le déblocage des idées dans l'ordre, les fonctions de la base et la chaîne de fabrication complète avec un faux modèle.
 - `npm run test:e2e` joue de vrais parcours dans un navigateur (inscription, ouverture d'un livre, lecture des idées dans l'ordre, bibliothèque, recherche, historique, audio), en version mobile et ordinateur. Il faut avoir lancé `npm run build` avant, et installé le navigateur de test une fois : `npx playwright install chromium`.
 
-Au dernier passage : **79 tests de logique, 31 tests de base de données, 12 tests de navigateur**, tous verts. Les tests de logique vérifient aussi que chacune des 3 637 idées respecte les règles de qualité et de style.
+Au dernier passage : **79 tests de logique, 31 tests de base de données, 12 tests de navigateur**, tous verts. Les tests de logique vérifient aussi que chacune des 5 837 idées respecte les règles de qualité et de style.
 
 ---
 
 ## Où en est le projet
 
-**Fait et testé :** comptes, onboarding, bibliothèque de livres (accueil, explorer, thèmes, bibliothèque, page livre), lecteur d'idée avec déblocage dans l'ordre et progression, **242 livres et 3 637 idées** en anglais, stash et notes, révision espacée, défi du jour, série, historique, mode Relire, lecture audio, export et suppression du compte, page admin, chaîne de fabrication (avec un faux modèle).
+**Fait et testé :** comptes, onboarding, bibliothèque de livres (accueil, explorer, thèmes, bibliothèque, page livre), lecteur d'idée avec déblocage dans l'ordre et progression, **264 livres et 5 837 idées** en anglais, stash et notes, révision espacée, défi du jour, série, historique, mode Relire, lecture audio, export et suppression du compte, page admin, chaîne de fabrication (avec un faux modèle).
 
 **Pas encore fait :**
 

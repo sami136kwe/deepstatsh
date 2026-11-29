@@ -11,6 +11,28 @@ import { REL_BOOKS_3 } from "./books/rel3";
 import { GROWTH_BOOKS_4A } from "./books/growth4a";
 import { GROWTH_BOOKS_4B } from "./books/growth4b";
 import { FULL_BOOKS_1 } from "./books/full1";
+import { FULL_BOOKS_35 } from "./books/full35";
+import { FULL_BOOKS_36 } from "./books/full36";
+import { FULL_BOOKS_37 } from "./books/full37";
+import { FULL_BOOKS_38 } from "./books/full38";
+import { FULL_BOOKS_39 } from "./books/full39";
+import { FULL_BOOKS_40 } from "./books/full40";
+import { FULL_BOOKS_41 } from "./books/full41";
+import { FULL_BOOKS_42 } from "./books/full42";
+import { FULL_BOOKS_43 } from "./books/full43";
+import { FULL_BOOKS_44 } from "./books/full44";
+import { FULL_BOOKS_45 } from "./books/full45";
+import { FULL_BOOKS_46 } from "./books/full46";
+import { FULL_BOOKS_47 } from "./books/full47";
+import { FULL_BOOKS_48 } from "./books/full48";
+import { FULL_BOOKS_49 } from "./books/full49";
+import { FULL_BOOKS_50 } from "./books/full50";
+import { FULL_BOOKS_51 } from "./books/full51";
+import { FULL_BOOKS_52 } from "./books/full52";
+import { FULL_BOOKS_53 } from "./books/full53";
+import { FULL_BOOKS_54 } from "./books/full54";
+import { FULL_BOOKS_55 } from "./books/full55";
+import { FULL_BOOKS_56 } from "./books/full56";
 import { FULL_BOOKS_26 } from "./books/full26";
 import { FULL_BOOKS_27 } from "./books/full27";
 import { FULL_BOOKS_28 } from "./books/full28";
@@ -55,6 +77,6 @@ const ALL = [...DEMO_BOOKS, ...INVESTMENT_BOOKS, ...BUSINESS_BOOKS, ...RELATIONS
  * Every book that `npm run seed:demo` loads. Books covered in full (books/full*.ts) replace
  * the shorter version that has the same slug.
  */
-const FULL = [...FULL_BOOKS_1, ...FULL_BOOKS_2, ...FULL_BOOKS_3, ...FULL_BOOKS_4, ...FULL_BOOKS_5, ...FULL_BOOKS_6, ...FULL_BOOKS_7, ...FULL_BOOKS_8, ...FULL_BOOKS_9, ...FULL_BOOKS_10, ...FULL_BOOKS_11, ...FULL_BOOKS_12, ...FULL_BOOKS_13, ...FULL_BOOKS_14, ...FULL_BOOKS_15, ...FULL_BOOKS_16, ...FULL_BOOKS_17, ...FULL_BOOKS_18, ...FULL_BOOKS_19, ...FULL_BOOKS_20, ...FULL_BOOKS_21, ...FULL_BOOKS_22, ...FULL_BOOKS_23, ...FULL_BOOKS_24, ...FULL_BOOKS_25, ...FULL_BOOKS_26, ...FULL_BOOKS_27, ...FULL_BOOKS_28, ...FULL_BOOKS_29, ...FULL_BOOKS_30, ...FULL_BOOKS_31, ...FULL_BOOKS_32, ...FULL_BOOKS_33, ...FULL_BOOKS_34];
+const FULL = [...FULL_BOOKS_1, ...FULL_BOOKS_2, ...FULL_BOOKS_3, ...FULL_BOOKS_4, ...FULL_BOOKS_5, ...FULL_BOOKS_6, ...FULL_BOOKS_7, ...FULL_BOOKS_8, ...FULL_BOOKS_9, ...FULL_BOOKS_10, ...FULL_BOOKS_11, ...FULL_BOOKS_12, ...FULL_BOOKS_13, ...FULL_BOOKS_14, ...FULL_BOOKS_15, ...FULL_BOOKS_16, ...FULL_BOOKS_17, ...FULL_BOOKS_18, ...FULL_BOOKS_19, ...FULL_BOOKS_20, ...FULL_BOOKS_21, ...FULL_BOOKS_22, ...FULL_BOOKS_23, ...FULL_BOOKS_24, ...FULL_BOOKS_25, ...FULL_BOOKS_26, ...FULL_BOOKS_27, ...FULL_BOOKS_28, ...FULL_BOOKS_29, ...FULL_BOOKS_30, ...FULL_BOOKS_31, ...FULL_BOOKS_32, ...FULL_BOOKS_33, ...FULL_BOOKS_34, ...FULL_BOOKS_35, ...FULL_BOOKS_36, ...FULL_BOOKS_37, ...FULL_BOOKS_38, ...FULL_BOOKS_39, ...FULL_BOOKS_40, ...FULL_BOOKS_41, ...FULL_BOOKS_42, ...FULL_BOOKS_43, ...FULL_BOOKS_44, ...FULL_BOOKS_45, ...FULL_BOOKS_46, ...FULL_BOOKS_47, ...FULL_BOOKS_48, ...FULL_BOOKS_49, ...FULL_BOOKS_50, ...FULL_BOOKS_51, ...FULL_BOOKS_52, ...FULL_BOOKS_53, ...FULL_BOOKS_54, ...FULL_BOOKS_55, ...FULL_BOOKS_56];
 const fullSlugs = new Set(FULL.map((b) => b.slug));
 export const LIBRARY = [...ALL.filter((b) => !fullSlugs.has(b.slug)), ...FULL];

@@ -43,7 +43,9 @@ Elles se découpent en sous-catégories (par exemple « Biais cognitifs », « �
 
 ### Le contenu actuel
 
-**242 livres et 3 637 idées**, en **anglais** pour l'instant. Chaque livre est **couvert en entier**, sans plafond d'idées : de 10 à 45 idées selon le livre. *The Power of Now* (18 idées) et huit livres de développement personnel et d'argent ont été écrits les premiers et sont les plus détaillés ; les autres ont été rédigés par séries, chacune vérifiée par les règles de qualité. Un lecteur dont l'interface est en français voit ces livres avec un message « pas encore disponible en français ». Les versions françaises sont prévues.
+**264 livres et 5 837 idées**, en **anglais** pour l'instant. Chaque livre est **couvert en entier**, sans plafond d'idées : de 10 à 100 idées selon le livre. *The Power of Now* (18 idées) et huit livres de développement personnel et d'argent ont été écrits les premiers et sont les plus détaillés ; les autres ont été rédigés par séries, chacune vérifiée par les règles de qualité. Un lecteur dont l'interface est en français voit ces livres avec un message « pas encore disponible en français ». Les versions françaises sont prévues.
+
+Deux livres sont des **collections originales de 100 astuces** (vente, et communication avec voix et diction) : ils ne résument pas un livre précis, et chaque astuce est une idée avec une scène, ce qu'il faut retenir et un exercice du jour.
 
 Les quatre thèmes de culture générale suivent des règles propres : l'**astrologie** est présentée comme une tradition symbolique et culturelle, sans promesse de prédiction ; les livres de **plantes** donnent des usages traditionnels et des précautions, jamais de dose ni de promesse de soin ; l'**astronomie** et le **corps humain** visent l'exactitude des faits et des termes.
 
@@ -647,6 +649,7 @@ Les prompts suivants ont fait évoluer le produit :
 | 15 | **Mise à jour du README et de cette documentation** | Refléter le produit actuel | Ce document |
 | 16 | **Typographie plus lisible**, puis 100 livres de plus aux phrases courtes | Une police et des tailles faciles à lire à voix haute | Texte sans empattement, plus grand, plus aéré |
 | 17 | **Couvrir toutes les idées de chaque livre**, sans limite | Plus de plafond à 5 ou 6 idées | Couverture complète des 200 livres, écrite par séries parallèles et vérifiée par les règles de qualité |
+| 19 | **Deux livres de 100 astuces** : devenir un très bon vendeur, et un excellent communicateur (voix articulée, attention du public) | Deux collections de 100 idées, avec exercices précis de voix et de diction, sans manipulation | Deux livres originaux de 100 idées chacun, rédigés par deux agents en parallèle et vérifiés par les règles de qualité |
 | 18 | **Quatre nouveaux thèmes** : astrologie, astronomie, médecine herbale, corps humain | Une dizaine de livres par thème, avec des noms précis et beaucoup de détail | 42 livres, 4 thèmes, règles de prudence propres à chaque domaine |
 
 ### Ce qui rendait les prompts efficaces
