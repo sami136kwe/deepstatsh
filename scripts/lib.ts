@@ -80,6 +80,7 @@ export async function seedDemoBooks(db: ScriptDb, books: BookSeed[]): Promise<{ 
   if (error) throw new Error(error.message);
   const idBySlug = new Map(categories.map((c) => [c.slug, c.id]));
   let ideaCount = 0;
+  let bookCount = 0;
 
   for (const seed of books) {
     const topicIds = seed.topics.map((slug) => {
@@ -119,19 +120,19 @@ export async function seedDemoBooks(db: ScriptDb, books: BookSeed[]): Promise<{ 
     // Remove this book's manual ideas that no longer match the seed (changed text or position).
     const { data: existing, error: existingError } = await db
       .from("cards")
-      .select("id, position, card_translations(content_hash)")
-      .eq("book_id", book.id)
-      .eq("source_type", "manual");
+      .select("id, position, source_type, card_translations(content_hash)")
+      .eq("book_id", book.id);
     if (existingError) throw new Error(existingError.message);
     const upToDate = new Set<number>();
     const stale: string[] = [];
     for (const card of existing) {
       const hash = card.card_translations[0]?.content_hash;
-      if (card.position && hashes.get(card.position) === hash) upToDate.add(card.position);
-      else stale.push(card.id);
+      if (card.source_type === "manual" && card.position && hashes.get(card.position) === hash) upToDate.add(card.position);
+      else if (card.source_type === "manual" || (card.position && hashes.has(card.position))) stale.push(card.id);
     }
     if (stale.length > 0) await db.from("cards").delete().in("id", stale);
 
+    console.log(`[${++bookCount}/${books.length}] ${seed.slug} (${seed.ideas.length} ideas, ${upToDate.size} already up to date)`);
     for (const idea of seed.ideas) {
       ideaCount += 1;
       if (upToDate.has(idea.position)) continue;
