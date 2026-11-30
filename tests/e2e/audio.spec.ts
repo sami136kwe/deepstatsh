@@ -6,14 +6,32 @@ import { openPowerOfNow, signUp } from "./helpers";
  * without gaps (the next one is fetched while the current one plays) and the
  * sentence being read is highlighted.
  *
- * Uses a fake local voice server (tests/e2e/fake-tts.mjs) with a 1.2 s synthesis
- * delay. The app server must run with KOKORO_URL=http://127.0.0.1:8799 (the
- * Playwright config does this when it starts the server itself); otherwise the
- * test is skipped.
+ * The speech service is replaced by a fake: /api/tts answers with a quiet WAV
+ * (length follows the text length) after a 1.2 s delay.
  */
 test("a card is read without long waits or gaps, with the sentence highlighted", async ({ page }, testInfo) => {
-  const caps = await page.request.get("/api/tts").then((r) => r.json()).catch(() => ({ kokoro: false }));
-  test.skip(!caps.kokoro, "app server not started with KOKORO_URL=http://127.0.0.1:8799");
+  await page.route("**/api/tts", async (route) => {
+    const { text } = route.request().postDataJSON() as { text: string };
+    const rate = 8000;
+    const samples = Math.max(1, Math.round(text.length * 0.012 * rate));
+    const data = Buffer.alloc(samples * 2);
+    for (let i = 0; i < samples; i++) data.writeInt16LE(Math.round(Math.sin(i / 20) * 300), i * 2);
+    const header = Buffer.alloc(44);
+    header.write("RIFF", 0);
+    header.writeUInt32LE(36 + data.length, 4);
+    header.write("WAVEfmt ", 8);
+    header.writeUInt32LE(16, 16);
+    header.writeUInt16LE(1, 20);
+    header.writeUInt16LE(1, 22);
+    header.writeUInt32LE(rate, 24);
+    header.writeUInt32LE(rate * 2, 28);
+    header.writeUInt16LE(2, 32);
+    header.writeUInt16LE(16, 34);
+    header.write("data", 36);
+    header.writeUInt32LE(data.length, 40);
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await route.fulfill({ status: 200, contentType: "audio/wav", body: Buffer.concat([header, data]) });
+  });
 
   // Record every audio file played, with timestamps.
   await page.addInitScript(() => {
@@ -34,8 +52,8 @@ test("a card is read without long waits or gaps, with the sentence highlighted",
   await page.getByTestId("book-cta").click();
   await expect(page.getByTestId("idea-story")).toBeVisible();
 
-  // The fast local voice is offered and chosen by default.
-  await expect(page.getByLabel("Voix").locator("option").first()).toContainText("local");
+  // There is no voice choice any more.
+  await expect(page.getByLabel("Voix")).toHaveCount(0);
 
   const clickedAt = await page.evaluate(() => performance.now());
   await page.getByRole("button", { name: "Écouter" }).click();

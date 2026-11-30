@@ -2,19 +2,19 @@ import "server-only";
 import { Communicate } from "edge-tts-universal";
 import { AudioCache } from "./cache";
 import { TtsUpstreamError } from "./errors";
-import { synthesizeKokoro } from "./kokoro";
-import { isKokoroVoice } from "./voices";
+import { FALLBACK_VOICE, VOICE } from "./voices";
 
 export { TtsUpstreamError } from "./errors";
 
-type Cached = { audio: Buffer; type: string };
-
 // Survives across requests within one server instance (module scope).
-const cache = new AudioCache(24 * 1024 * 1024);
-const types = new Map<string, string>();
+const cache = new AudioCache(48 * 1024 * 1024);
+// Requests already in progress: two callers asking for the same text share one synthesis.
+const inFlight = new Map<string, Promise<Buffer>>();
 
-/** Give up quickly so the browser can fall back to its own voice. */
-const EDGE_TIMEOUT_MS = 12_000;
+/** One attempt gives up quickly so the next one (or the browser voice) can take over. */
+const ATTEMPT_TIMEOUT_MS = 6_000;
+/** Main voice, the main voice once more, then the backup voice. */
+const ATTEMPTS = [VOICE, VOICE, FALLBACK_VOICE];
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout>;
@@ -24,33 +24,42 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-async function synthesizeEdge(text: string, voice: string): Promise<Buffer> {
+async function attempt(text: string, voice: string): Promise<Buffer> {
   const collect = async () => {
     const chunks: Buffer[] = [];
-    for await (const chunk of new Communicate(text, { voice, connectionTimeout: 8000 }).stream()) {
+    for await (const chunk of new Communicate(text, { voice, connectionTimeout: 4000 }).stream()) {
       if (chunk.type === "audio" && chunk.data) chunks.push(Buffer.from(chunk.data));
     }
     return Buffer.concat(chunks);
   };
-  try {
-    return await withTimeout(collect(), EDGE_TIMEOUT_MS);
-  } catch (cause) {
-    throw new TtsUpstreamError("speech service failed", { cause });
-  }
+  const audio = await withTimeout(collect(), ATTEMPT_TIMEOUT_MS);
+  if (audio.length === 0) throw new Error("empty audio");
+  return audio;
 }
 
-/** Synthesizes `text` with an Edge neural voice or the local Kokoro server (cached). */
-export async function synthesize(text: string, voice: string): Promise<Cached & { cached: boolean }> {
-  const key = `${voice}|${text}`;
-  const hit = cache.get(key);
-  if (hit) return { audio: hit, type: types.get(key) ?? "audio/mpeg", cached: true };
+async function synthesizeWithRetries(text: string): Promise<Buffer> {
+  let lastError: unknown;
+  for (const voice of ATTEMPTS) {
+    try {
+      return await attempt(text, voice);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw new TtsUpstreamError("speech service failed", { cause: lastError });
+}
 
-  const kokoro = isKokoroVoice(voice);
-  const audio = kokoro ? await synthesizeKokoro(text, voice) : await synthesizeEdge(text, voice);
-  if (audio.length === 0) throw new TtsUpstreamError("empty audio");
-  const type = kokoro ? "audio/wav" : "audio/mpeg";
-  cache.set(key, audio);
-  types.set(key, type);
-  if (types.size > 400) types.delete(types.keys().next().value!);
-  return { audio, type, cached: false };
+/** Synthesizes `text` with the app voice (cached; retries, then a backup voice, on failure). */
+export async function synthesize(text: string): Promise<{ audio: Buffer; type: string; cached: boolean }> {
+  const hit = cache.get(text);
+  if (hit) return { audio: hit, type: "audio/mpeg", cached: true };
+
+  let pending = inFlight.get(text);
+  if (!pending) {
+    pending = synthesizeWithRetries(text).finally(() => inFlight.delete(text));
+    inFlight.set(text, pending);
+  }
+  const audio = await pending;
+  cache.set(text, audio);
+  return { audio, type: "audio/mpeg", cached: false };
 }

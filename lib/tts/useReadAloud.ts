@@ -2,20 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/lib/i18n/client";
-import { useTtsCapabilities } from "./capabilities";
 import { prefetchAudio, ReadAloudPlayer, type PlayerState } from "./player";
-import { useVoicePref } from "./prefs";
 import { buildSegments, buildUnits, type ReadingPosition } from "./segment";
 import type { TtsLanguage } from "./voices";
 
 type Card = { title: string; story?: string | null; body: string; action_step: string; language: string };
 
-/** Read-aloud state for one card: toggle, current sentence, voice choice. */
+/** Read-aloud state for one card: toggle, current sentence. */
 export function useReadAloud(card: Card | undefined, options: { autoPlay?: boolean } = {}) {
   const t = useT();
   const language: TtsLanguage = card?.language === "en" ? "en" : "fr";
-  const { kokoro } = useTtsCapabilities();
-  const [voice, setVoice] = useVoicePref(language, kokoro);
   const [state, setState] = useState<PlayerState>("idle");
   const [reading, setReading] = useState<ReadingPosition | null>(null);
   const playerRef = useRef<ReadAloudPlayer | null>(null);
@@ -31,14 +27,12 @@ export function useReadAloud(card: Card | undefined, options: { autoPlay?: boole
     if (!playerRef.current) {
       playerRef.current = new ReadAloudPlayer({
         language,
-        voice,
         onUnit: (unit) => setReading(unit ? { part: unit.part, index: unit.index } : null),
         onState: setState,
       });
     }
-    playerRef.current.setVoice(voice);
     return playerRef.current;
-  }, [language, voice]);
+  }, [language]);
 
   const stop = useCallback(() => playerRef.current?.stop(), []);
   const segments = useMemo(() => buildSegments(units), [units]);
@@ -50,9 +44,9 @@ export function useReadAloud(card: Card | undefined, options: { autoPlay?: boole
       if (!next) return;
       const nextLanguage: TtsLanguage = next.language === "en" ? "en" : "fr";
       const nextSegments = buildSegments(buildUnits(next, { takeaway: t.common.takeaway, action: t.common.actionToday }, nextLanguage));
-      for (const segment of nextSegments.slice(0, 2)) prefetchAudio(segment.text, voice).catch(() => undefined);
+      for (const segment of nextSegments.slice(0, 2)) prefetchAudio(segment.text).catch(() => undefined);
     },
-    [t, voice],
+    [t],
   );
   const toggle = useCallback(() => (state === "idle" ? start() : stop()), [state, start, stop]);
 
@@ -77,5 +71,5 @@ export function useReadAloud(card: Card | undefined, options: { autoPlay?: boole
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlay, card?.title]);
 
-  return { state, reading, toggle, stop, prefetch, voice, setVoice, language };
+  return { state, reading, toggle, stop, prefetch, language };
 }

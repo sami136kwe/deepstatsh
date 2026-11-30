@@ -165,7 +165,6 @@ supabase/
   functions/embed/   la fonction qui transforme un texte en vecteur
   seed/              les catégories et les cartes de démonstration
 scripts/             setup, seed, ingest : les commandes de mise en route
-tts-server/          le serveur de voix locale Kokoro (optionnel)
 tests/               unit (logique), integration (base de données), e2e (navigateur)
 ```
 
@@ -533,14 +532,9 @@ sequenceDiagram
     Note over Lecteur,Voix: si un segment n'arrive pas en 15 s,<br/>il est lu avec la voix du navigateur
 ```
 
-### Deux moteurs de voix
+### Une seule voix
 
-| Moteur | Avantages | Inconvénients |
-|---|---|---|
-| **Edge TTS** (par défaut) | Rien à installer, voix neuronales Microsoft naturelles | Besoin d'Internet, service non officiel (Microsoft peut le changer ou le bloquer), 1 à 3 secondes par segment |
-| **Kokoro** (optionnel, local) | Gratuit, hors ligne, rapide, aucune dépendance externe | Une installation Python à faire, une seule voix française, ne fonctionne pas sur Vercel |
-
-Quand le serveur Kokoro répond, ses voix apparaissent dans le sélecteur et deviennent le choix par défaut.
+L'app n'a qu'**une voix** : une voix d'homme neuronale Edge (`en-US-AndrewMultilingualNeural`, définie dans `lib/tts/voices.ts`). Il n'y a plus de sélecteur de voix. Le serveur essaie la voix principale, la réessaie une fois, puis passe à une voix de secours (`en-US-GuyNeural`) ; si tout échoue, le navigateur lit avec sa propre voix. Chaque audio déjà généré est gardé en mémoire (et les demandes identiques en même temps sont fusionnées). Le serveur Kokoro local a été retiré.
 
 ### D'où vient cette conception ?
 
@@ -837,7 +831,6 @@ C'est la meilleure preuve que les tests servent. Chaque ligne est un vrai défau
 | `INGEST_MAX_MODEL_CALLS`, `INGEST_MAX_BOOKS_PER_RUN`, `INGEST_QUERIES_PER_RUN`, `INGEST_TIME_BUDGET_SECONDS` | Plafonds de l'exécution quotidienne |
 | `INGEST_PUBLISH_MODE` | `auto` publie ce qui passe les filtres ; `review` garde tout en brouillon |
 | `SEED_CARDS_PER_CATEGORY`, `SEED_BOOKS_PER_CATEGORY`, `SEED_MAX_MODEL_CALLS` | Objectifs et plafond du seed initial |
-| `KOKORO_URL` | Adresse du serveur de voix locale (optionnel) |
 
 ---
 

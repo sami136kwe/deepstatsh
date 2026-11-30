@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AudioCache } from "@/lib/tts/cache";
 import { buildSegments, buildUnits, MAX_UNIT_CHARS, speakable, splitSentences, spoken, unitAtFraction } from "@/lib/tts/segment";
-import { defaultVoice, isKokoroVoice, VOICE_IDS, validVoice, voicesFor } from "@/lib/tts/voices";
+import { FALLBACK_VOICE, VOICE } from "@/lib/tts/voices";
 
 describe("sentence splitting", () => {
   it("splits on sentence ends in French and keeps questions together", () => {
@@ -37,15 +37,10 @@ describe("reading units", () => {
   });
 });
 
-describe("voices", () => {
-  it("only accepts allowed voices, per language", () => {
-    expect(VOICE_IDS).toContain("fr-FR-RemyMultilingualNeural");
-    expect(voicesFor("fr").every((v) => v.id.startsWith("fr-"))).toBe(true);
-    expect(voicesFor("en").every((v) => v.id.startsWith("en-"))).toBe(true);
-    expect(validVoice("fr", "fr-CA-JeanNeural")).toBe("fr-CA-JeanNeural");
-    expect(validVoice("fr", "en-US-AriaNeural")).toBe(defaultVoice("fr"));
-    expect(validVoice("en", "nonsense")).toBe(defaultVoice("en"));
-    expect(validVoice("en", null)).toBe(defaultVoice("en"));
+describe("voice", () => {
+  it("is one male Edge voice, with a different backup voice", () => {
+    expect(VOICE).toBe("en-US-AndrewMultilingualNeural");
+    expect(FALLBACK_VOICE).not.toBe(VOICE);
   });
 });
 
@@ -112,18 +107,5 @@ describe("audio segments", () => {
       previous = index;
     }
     expect(unitAtFraction([seg.units[0]!], 0.7)).toBe(0);
-  });
-});
-
-describe("local Kokoro voices", () => {
-  it("are offered only when the local server is reachable, and become the default", () => {
-    expect(voicesFor("fr").some((v) => isKokoroVoice(v.id))).toBe(false);
-    expect(voicesFor("fr", true).some((v) => isKokoroVoice(v.id))).toBe(true);
-    expect(defaultVoice("fr")).toBe("fr-FR-RemyMultilingualNeural");
-    expect(defaultVoice("fr", true)).toBe("kokoro:ff_siwis");
-    expect(defaultVoice("en", true)).toBe("kokoro:af_heart");
-    expect(validVoice("fr", "kokoro:ff_siwis", false)).toBe("fr-FR-RemyMultilingualNeural");
-    expect(validVoice("fr", "kokoro:ff_siwis", true)).toBe("kokoro:ff_siwis");
-    expect(VOICE_IDS).toContain("kokoro:am_adam");
   });
 });

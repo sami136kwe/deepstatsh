@@ -7,7 +7,6 @@ export type PlayerState = "idle" | "loading" | "playing";
 
 type Options = {
   language: TtsLanguage;
-  voice: string;
   onUnit: (unit: ReadingUnit | null) => void;
   onState: (state: PlayerState) => void;
 };
@@ -17,18 +16,18 @@ const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfA
 /** How many segments are requested ahead of the one being played. */
 const PREFETCH_AHEAD = 2;
 /** Past this, a segment is read with the browser's own voice instead of waiting. */
-const FETCH_TIMEOUT_MS = 15_000;
+const FETCH_TIMEOUT_MS = 25_000;
 const MAX_CACHED = 12;
 
 // Object URLs of fetched audio, shared by every player (so a card prefetched
 // while the previous one plays starts instantly).
 const urlCache = new Map<string, Promise<string>>();
 
-async function fetchUrl(text: string, voice: string): Promise<string> {
+async function fetchUrl(text: string): Promise<string> {
   const res = await fetch("/api/tts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, voice }),
+    body: JSON.stringify({ text }),
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`tts ${res.status}`);
@@ -36,11 +35,11 @@ async function fetchUrl(text: string, voice: string): Promise<string> {
 }
 
 /** Starts (or reuses) the request for one segment's audio. */
-export function prefetchAudio(text: string, voice: string): Promise<string> {
-  const key = `${voice}|${text}`;
+export function prefetchAudio(text: string): Promise<string> {
+  const key = text;
   let promise = urlCache.get(key);
   if (!promise) {
-    promise = fetchUrl(text, voice);
+    promise = fetchUrl(text);
     promise.catch(() => urlCache.delete(key));
     urlCache.set(key, promise);
     while (urlCache.size > MAX_CACHED) {
@@ -63,10 +62,6 @@ export class ReadAloudPlayer {
   private run = 0;
 
   constructor(private options: Options) {}
-
-  setVoice(voice: string) {
-    this.options = { ...this.options, voice };
-  }
 
   /** Must be called from a user gesture (click) to be allowed on Safari. */
   async start(segments: Segment[]) {
@@ -92,7 +87,7 @@ export class ReadAloudPlayer {
   private request(index: number): Promise<string> | null {
     const segment = this.segments[index];
     if (!segment) return null;
-    const promise = prefetchAudio(segment.text, this.options.voice);
+    const promise = prefetchAudio(segment.text);
     promise.catch(() => undefined);
     return promise;
   }

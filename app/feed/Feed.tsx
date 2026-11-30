@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MemoCard } from "@/components/MemoCard";
 import { ReadMeta } from "@/components/ReadMeta";
 import { SpeakButton } from "@/components/SpeakButton";
-import { VoicePicker } from "@/components/VoicePicker";
 import { EmptyState, ErrorState, Spinner } from "@/components/States";
 import type { CardSummary } from "@/lib/cards";
 import { apiFetch, localDay, localMidnightIso } from "@/lib/client/api";
@@ -320,7 +319,6 @@ export function Feed({ dailyGoal, mode = "feed", rereadQuery }: Props) {
           <input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={autoRead} onChange={(e) => setAutoRead(e.target.checked)} />
           {t.common.autoRead}
         </label>
-        <VoicePicker language={audio.language} voice={audio.voice} onChange={audio.setVoice} />
       </div>
       {!isReread && (
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

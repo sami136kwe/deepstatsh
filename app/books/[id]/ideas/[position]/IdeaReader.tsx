@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { ChevronLeftIcon } from "@/components/Icons";
 import { StashButton } from "@/components/StashButton";
 import { SpeakButton } from "@/components/SpeakButton";
-import { VoicePicker } from "@/components/VoicePicker";
 import type { IdeaSummary } from "@/lib/books";
 import { useT } from "@/lib/i18n/client";
 import { localDay } from "@/lib/client/api";
@@ -93,7 +92,6 @@ export function IdeaReader({ idea, bookId, bookTitle, total, alreadyDone, stashe
         <h1 className={`reader-title ${on("title") ? mark : ""}`}>{idea.title}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <SpeakButton state={audio.state} onToggle={audio.toggle} />
-          <VoicePicker language={audio.language} voice={audio.voice} onChange={audio.setVoice} />
         </div>
       </header>
 

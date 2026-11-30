@@ -20,8 +20,6 @@
     "db:types": "supabase gen types typescript --local > types/database.ts",
     "db:types:remote": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" > types/database.ts",
     "test:db": "vitest run --config vitest.integration.config.mts",
-    "tts:kokoro": "cd tts-server && ./venv/bin/python kokoro_server.py",
-    "tts:kokoro:setup": "cd tts-server && python3 -m venv venv && ./venv/bin/pip install -r requirements.txt",
     "setup": "node scripts/setup.mjs"
   },
   "dependencies": {

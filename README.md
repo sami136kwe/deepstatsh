@@ -152,19 +152,7 @@ fabrique d'abord une seule catégorie, pour juger le résultat avant de dépense
 
 ## Écouter les idées (voix)
 
-Le bouton **Écouter** du lecteur d'idée fonctionne tout de suite avec les voix en ligne de Microsoft Edge (rien à installer, mais il faut Internet, et la première seconde peut se faire attendre).
-
-Pour une lecture **plus rapide, gratuite et hors ligne**, tu peux installer la voix locale Kokoro (installation unique de quelques minutes, nécessite Python 3) :
-
-```bash
-npm run tts:kokoro:setup
-```
-
-```bash
-npm run tts:kokoro
-```
-
-Puis ajoute `KOKORO_URL=http://127.0.0.1:8788` dans `.env.local` et relance `npm run dev`. Les voix « local, rapide » apparaissent et deviennent ton choix par défaut. Les modèles (environ 350 Mo) se téléchargent au premier démarrage.
+Le bouton **Écouter** du lecteur d'idée lit à voix haute avec **une seule voix** : une voix d'homme naturelle de Microsoft Edge (`en-US-AndrewMultilingualNeural`). Il n'y a rien à installer ni à choisir. Si la voix ne répond pas, l'app réessaie, puis utilise une voix de secours, puis la voix du navigateur : la lecture ne s'arrête jamais. Pour changer de voix, modifie la constante `VOICE` dans `lib/tts/voices.ts`.
 
 ---
 
@@ -194,7 +182,6 @@ Puis ajoute `KOKORO_URL=http://127.0.0.1:8788` dans `.env.local` et relance `npm
 |---|---|
 | `ADMIN_EMAILS` | Ton adresse e-mail, pour avoir accès à la page `/admin` (`npm run setup -- --admin=toi@exemple.com` la renseigne) |
 | `ANTHROPIC_API_KEY` | Ta clé, uniquement si tu veux fabriquer des cartes avec l'IA |
-| `KOKORO_URL` | Seulement si tu installes la voix locale |
 
 > Les clés Supabase que `npm run setup` écrit sont les **clés locales par défaut**, communes à tout le monde. Elles ne protègent rien et ne doivent jamais servir en production.
 
@@ -206,7 +193,7 @@ Puis ajoute `KOKORO_URL=http://127.0.0.1:8788` dans `.env.local` et relance `npm
 flowchart LR
     Toi["Toi<br/>dans le navigateur"] --> App["Application Next.js<br/>pages et routes API"]
     App --> Base[("Supabase<br/>base de données,<br/>comptes, sécurité")]
-    App --> Voix["Voix<br/>Edge ou Kokoro"]
+    App --> Voix["Voix<br/>Edge (une seule)"]
     Cron["Tâche quotidienne"] --> Chaine["Chaîne de fabrication<br/>des cartes"]
     Chaine --> IA["IA Claude"]
     Chaine --> Livres["Google Books<br/>Open Library<br/>Wikipedia"]

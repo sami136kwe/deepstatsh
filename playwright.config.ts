@@ -27,14 +27,11 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : [
-        // A fake local voice server (same contract as Kokoro) so the audio test needs no model download.
-        { command: "node tests/e2e/fake-tts.mjs", url: "http://127.0.0.1:8799/health", reuseExistingServer: true },
         {
           command: "npm run start",
           url: "http://localhost:3000",
           reuseExistingServer: true,
           timeout: 120_000,
-          env: { KOKORO_URL: "http://127.0.0.1:8799" },
         },
       ],
 });
